@@ -1,11 +1,20 @@
 ---
 name: job-hunt-sweep
-description: Sweep every approved job category and channel against the user's pay and location thresholds, apply with a truthful tailored resume, keep one application ledger, and check replies daily across email and board inboxes. Use when the user asks to find or apply to jobs, especially high-salary roles across local boards, LinkedIn, official career pages, headhunters, and overseas boards.
+description: Sweep every approved job category and channel against the user's pay and location thresholds, screen out scams and ghost postings, apply with a truthful tailored resume, keep one application ledger, check replies daily across email and board inboxes, and follow up through interviews and offers. Use when the user asks to find or apply to jobs, check application replies, prepare for interviews, or compare offers, especially high-salary roles across local boards, LinkedIn, official career pages, headhunters, and overseas boards.
 ---
 
 # Job Hunt Sweep
 
 找工作不是投幾筆就好，是掃齊、記帳、追回覆。漏一類、誤報邀約、登入失效裝沒事，都算失敗。
+
+## 0. 第一次使用：先問齊，之後照偏好檔跑
+
+- 一次問齊：目標職稱、薪資/地點門檻、排除型態、送出模式、每日上限。
+  寫進偏好檔（範例 `templates/preferences.md`），之後每輪先讀它，不要重問。
+- 用戶已在對話或記憶裡給過的條件直接用，不要假裝第一次。
+- 用戶對職缺的表態（喜歡/普通/差一點/不喜歡＋理由）記進偏好檔，
+  下一輪排序照它調整。用戶寫的規則與 agent 推測分開，推測不當規則。
+- 用戶糾正判斷（「這種不要再推」）當場寫回偏好檔，變成之後的規則。
 
 ## 1. 先建掃描矩陣，再搜尋
 
@@ -23,6 +32,9 @@ description: Sweep every approved job category and channel against the user's pa
 
 - 選一份權威來源（學歷、日期、職稱），所有平台履歷與個人檔案對照它修正。衝突或隨手填的舊資料先標出來問用戶，不要複製進新投遞。
 - 投遞前盤點用戶真實做過的專案與工具（含自己機器／帳號上的作品），依職務家族客製化。**不編造日期、證照、申報資料。**
+- 客製履歷紀律：依 JD 調整順序與用詞可以，改了什麼逐項列給用戶看；
+  每個數字、日期、公司名對回權威來源，對不上的不寫。需要求職信時短版即可
+  （4–5 句、針對該職缺、用職缺的語言），不要一封罐頭信寄全部。
 - 只有本人能申報的欄位（親友是否在該公司、是否曾面試、出生年月、目前薪資、兵役、婚姻等）一律問用戶。缺資料就把該筆標「卡住：缺 X」，不要填估計值先送出。
 - 履歷檔名中性（例如 `姓名_履歷.pdf`），收件人看得到檔名。不要寫「高薪職缺」這類招搖字眼。已用舊檔名送出的，照實說、無法收回。
 
@@ -32,7 +44,19 @@ description: Sweep every approved job category and channel against the user's pa
 - **沒查過的管道不准報「沒有」。**報查無結果要附查過的關鍵字、篩選條件、日期範圍。未搜與搜了沒結果是兩回事。
 - 英文或術語職稱先白話講清：這工作每天做什麼、薪資多少（或估計）、適不適合，再問用戶決定。用戶說「看不懂」就是還沒講清。
 - 同一職缺多站出現先去重，投一次就好：優先官網，或職缺指定的管道。有些公司在人力銀行投了還會要求官網再投才算完成，收到這類提醒要補投並更新帳本。
+- 投遞前過篩選三關（見 `references/screening.md`）：詐騙徵兆直接不送；
+  疑似幽靈/過期職缺標記並說明依據；適配給符合點與缺口，門檻是硬篩選、
+  適配只管排序，分數不單獨淘汰。
+- 送出模式照偏好檔：待批（挑好附理由給用戶批）、已批准類別自動投、
+  只投用戶指定的。誰按送出（agent 或用戶）照用戶設定，不要自行升級權限。
+- 投遞節奏像真人：筆與筆之間留間隔，設每日上限。遇到驗證碼、封鎖、
+  限流就停該站並回報，不要硬闖到帳號被鎖。錯誤頁、失敗訊息不算投遞成功，
+  只有成功頁面/確認信/站內紀錄算證據。
+- 零結果要解釋：各篩選條件刷掉多少、建議放寬哪一條，讓用戶決定，
+  不要只報「沒找到」。
 - 每筆投遞記錄：公司、職缺、管道、投遞日、薪資備註、地點、連結、用的履歷版本與檔名、送出證據（成功頁面／確認信）。
+- 每輪留執行日誌：掃了哪些管道/關鍵字、找到幾筆、投幾筆、卡在哪。
+  下一輪依日誌決定快掃（新職缺）或深掃（新管道/新類別），不要每輪從零猜。
 - 登入卡片或畫面用戶看不到時換路：改官網、換管道、或先擱置並在帳本標明，不要重複叫用戶點同一個看不到的東西。密碼只走安全輸入，不進聊天。
 
 ## 4. 投遞清單記帳與追蹤
@@ -52,7 +76,18 @@ description: Sweep every approved job category and channel against the user's pa
 - 狀態有變化才報，沒變化安靜。報的時候附證據：哪站、什麼時間、原文重點。
 - 查完把狀態更新回清單，不要只在聊天裡講。
 
-## 6. 登入卡點處理
+## 6. 跟進、面試、回顧
+
+- 每筆設跟進日（預設投遞後 7 天無訊號到期），每日查核順便列到期清單。
+  跟進訊息只寫草稿，未經用戶同意不傳給公司。細節見 `references/follow-up.md`。
+- 收到邀約後做面試準備：確認時間/形式/截止，公司近況附來源，
+  JD 要求對照用戶真實經歷，題目清單附可用案例，不編造。
+- Offer 逐項並列比較（底薪/獎金/工時/地點/吃住/條款），同一套門檻口徑；
+  談判訊息只寫草稿。
+- 定期回顧成效：已讀率、邀約率依管道與家族分開，零邀約給原因排序與建議，
+  不要只報數字。
+
+## 7. 登入卡點處理
 
 - 查回覆前先確認「實際要查的那個瀏覽器 session」是登入狀態。用戶手機登入著，不等於這邊查得到。
 - **登入失效的站明列「查不到」**，不要寫成「沒回覆」。查不到清單每次回報都要帶，直到登入恢復。
@@ -67,5 +102,8 @@ description: Sweep every approved job category and channel against the user's pa
 - `references/ledger-format.md` — 投遞清單格式與狀態定義
 - `references/reply-checking.md` — 回覆查核規則（已讀≠邀約）
 - `references/login-blockers.md` — 登入卡點處理
+- `references/screening.md` — 詐騙/幽靈職缺過濾與適配評分
+- `references/follow-up.md` — 跟進提醒、面試準備、offer 比較、成效回顧
 - `templates/applications.csv` — 投遞追蹤範例
 - `templates/daily-report.md` — 每日查核報告範例
+- `templates/preferences.md` — 偏好檔範例（門檻、送出模式、喜好學習）
