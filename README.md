@@ -1,2 +1,34 @@
-# job-hunt-sweep
-Agent skill: sweep job boards against pay/location thresholds, apply, keep one ledger, check replies daily.
+# Job Hunt Sweep
+
+一個給 AI agent 用的找工作 skill：多管道掃職缺、依薪資與地點門檻篩選、投遞記帳、每天查回覆。
+
+## 它解決什麼
+
+- **掃不齊**：投一批報一批，等用戶逐類提醒才補。這個 skill 先建「職務家族 × 管道」矩陣，新類別先確認、已批准類別主動掃齊。
+- **誤報邀約**：把「企業已讀」通知寫成面試邀約。規則寫死：已讀 ≠ 邀約，邀約只認站內原檔證據。
+- **查不到裝沒事**：登入失效的站被寫成「沒回覆」。規則要求明列查不到的站，直到登入恢復。
+- **帳對不起來**：投了幾筆、待投幾筆、誰回了，一份清單記全部，狀態用固定集合。
+
+## 涵蓋管道
+
+本地人力銀行（如 104）、LinkedIn、公司官網職缺頁、獵頭公司、海外／大陸求職站（獵聘、智聯招聘、前程無憂等）、社群工作社團。管道可依地區增減，矩陣方法不變。
+
+## 檔案
+
+- `SKILL.md` — 主流程
+- `references/thresholds.md` — 門檻篩選
+- `references/ledger-format.md` — 投遞清單格式
+- `references/reply-checking.md` — 回覆查核規則
+- `references/login-blockers.md` — 登入卡點處理
+- `templates/applications.csv` — 投遞追蹤範例
+- `templates/daily-report.md` — 每日查核報告範例
+
+## 使用方式
+
+把整個資料夾放進你的 agent skills 目錄，之後對 agent 說「幫我找高薪工作」或「查投遞回覆」即可觸發。門檻、地區、排除的工作型態在第一次使用時由用戶定，skill 不內建任何人的條件。
+
+## 原則
+
+- 不編造申報資料；只有本人能填的欄位就問本人。
+- 密碼只走安全輸入，不進聊天；簡訊碼逐站登入、不保存。
+- 求職低調：未經批准不發公開求職文。
